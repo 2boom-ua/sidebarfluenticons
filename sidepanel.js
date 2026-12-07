@@ -302,7 +302,7 @@ function openModal(name, style, sizes, detailUrl, previewSize) {
   
   modalContent.innerHTML = `
     <div class="detail-preview">
-      <img src="${detailUrl}" alt="${name}" onerror="this.parentElement.innerHTML='<div class=\\'detail-error\\'>${_('failedLoad')}</div>';" />
+      <img src="${detailUrl}" alt="${name}" />
     </div>
     <div class="detail-name">${normalizeName(name).replace(/\b\w/g, c => c.toUpperCase())}</div>
     <div class="detail-style">${style.charAt(0).toUpperCase() + style.slice(1)}</div>
@@ -334,6 +334,13 @@ function openModal(name, style, sizes, detailUrl, previewSize) {
       el.title = text;
     }
   });
+
+  const detailImg = modalContent.querySelector('.detail-preview img');
+  if (detailImg) {
+    detailImg.addEventListener('error', function() {
+      this.parentElement.innerHTML = `<div class="detail-error">${_('failedLoad')}</div>`;
+    });
+  }
 
   const previewImg = modalContent.querySelector('.detail-preview img');
   if (previewImg) {
@@ -608,12 +615,19 @@ function renderGrid() {
     html += `
       <div class="icon-card" data-name="${icon.name}" data-style="${icon.style}" data-size="${size}" data-filename="${filename}" data-url="${url}" data-displayname="${displayName}">
         <div class="preview-wrap">
-          <img src="${url}" alt="${displayName}" loading="lazy" onerror="this.style.display='none'; this.parentElement.innerHTML='<span class=\\'icon-error\\'>!</span><div class=\\'icon-error-text\\'>Failed</div>';" />
+          <img src="${url}" alt="${displayName}" loading="lazy" data-error-handler="img" />
         </div>
       </div>
     `;
   }
   gridEl.innerHTML = html;
+
+  document.querySelectorAll('img[data-error-handler="img"]').forEach(img => {
+    img.addEventListener('error', function() {
+      this.style.display = 'none';
+      this.parentElement.innerHTML = '<span class="icon-error">!</span><div class="icon-error-text">Failed</div>';
+    });
+  });
 
   document.querySelectorAll('.icon-card').forEach(card => {
     const displayName = card.dataset.displayname;
