@@ -34,7 +34,7 @@ A lightweight Chrome/Edge extension that lets you browse, search, copy, and down
 
 ## From Chrome Web Store or Edge Add-ons
 
-Comming soon
+[![Available in Microsoft Edge Add-ons](https://img.shields.io/badge/Microsoft%20Edge%20Add--ons-Install-0078D7?logo=microsoftedge&logoColor=white)](https://microsoftedge.microsoft.com/addons/detail/fluent-icons/bclclmpdadnfefjfaedalaioligenjff)
 
 ## Manual Installation (Developer Mode)
 
